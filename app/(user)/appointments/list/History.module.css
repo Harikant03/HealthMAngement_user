@@ -1,0 +1,93 @@
+.container {
+    padding: 10px;
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+    padding: 25px;
+    border-radius: 20px;
+    color: white;
+}
+
+.header h1 { font-size: 24px; margin: 0; font-weight: 700; }
+.header p { margin: 5px 0 0; opacity: 0.8; font-size: 14px; }
+
+/* Table Styling */
+.tableWrapper {
+    background: white;
+    border-radius: 20px;
+    padding: 10px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+    overflow-x: auto;
+}
+
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.table th {
+    padding: 15px;
+    background: #f8fafc;
+    color: #64748b;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-bottom: 2px solid #f1f5f9;
+}
+
+.table td {
+    padding: 15px;
+    border-bottom: 1px solid #f1f5f9;
+    vertical-align: middle;
+}
+
+/* Doctor Info Column */
+.doctorInfo { display: flex; align-items: center; gap: 12px; }
+.docAvatar {
+    width: 40px; height: 40px; background: #eff6ff;
+    color: #2563eb; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700;
+}
+.docName { font-weight: 700; color: #1e293b; margin: 0; }
+.dept { font-size: 12px; color: #64748b; }
+
+/* Date & Time Column */
+.dateTime p { margin: 0; font-weight: 600; font-size: 14px; display: flex; align-items: center; gap: 5px; }
+.dateTime span { font-size: 12px; color: #94a3b8; display: flex; align-items: center; gap: 5px; }
+
+.fees { font-weight: 700; color: #10b981; display: flex; align-items: center; gap: 2px; }
+
+/* ✅ Status Badges */
+.statusBadge {
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: capitalize;
+}
+.scheduled { background: #fff7ed; color: #f97316; }
+.completed { background: #ecfdf5; color: #10b981; }
+.pending { background: #eff6ff; color: #3b82f6; }
+
+/* Action Button */
+.viewBtn {
+    background: #f1f5f9; border: none; padding: 8px 15px;
+    border-radius: 8px; color: #475569; cursor: pointer;
+    display: flex; align-items: center; gap: 5px; transition: 0.2s;
+}
+.viewBtn:hover { background: #e2e8f0; color: #1e293b; }
+
+/* Loader */
+.loader { height: 300px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.spinner { animation: spin 1s linear infinite; color: #2563eb; margin-bottom: 10px; }
+
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }

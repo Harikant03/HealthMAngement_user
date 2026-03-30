@@ -1,0 +1,364 @@
+/* Container jo card ko screen ke center mein rakhega */
+.container {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #f0f4f8 0%, #d9e2ec 100%);
+    padding: 20px;
+}
+
+/* Main Modern Card Style */
+.profileCard {
+    background: #ffffff;
+    width: 100%;
+    max-width: 420px;
+    border-radius: 30px;
+    padding: 40px 30px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+    position: relative;
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    text-align: center;
+    transition: transform 0.3s ease;
+}
+
+/* Back Button styling */
+.backBtn {
+    position: absolute;
+    top: 25px;
+    left: 25px;
+    color: #94a3b8;
+    background: #f8fafc;
+    padding: 8px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    transition: all 0.2s ease;
+}
+
+.backBtn:hover {
+    color: #2563eb;
+    background: #eff6ff;
+    transform: translateX(-3px);
+}
+
+.headerSection {
+    margin-bottom: 35px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* ✅ Gradient Avatar Box (1st Letter) */
+.avatarBox {
+    width: 90px;
+    height: 90px;
+    background: linear-gradient(135deg, #3b82f6 0%, #1e40af 100%);
+    color: white;
+    font-size: 38px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 22px; /* Modern Rounded Corners */
+    margin-bottom: 18px;
+    box-shadow: 0 10px 20px rgba(37, 99, 235, 0.3);
+}
+
+.userName {
+    font-size: 26px;
+    font-weight: 800;
+    color: #1e293b;
+    margin: 0;
+    letter-spacing: -0.5px;
+}
+
+.userEmail {
+    font-size: 14px;
+    color: #64748b;
+    margin: 4px 0 12px;
+}
+
+.roleBadge {
+    display: inline-block;
+    background: #eff6ff;
+    color: #2563eb;
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Details Grid Styling */
+.detailsGrid {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 35px;
+    text-align: left;
+}
+
+.detailCard {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 14px 18px;
+    background: #f8fafc;
+    border: 1px solid #f1f5f9;
+    border-radius: 18px;
+    transition: 0.2s;
+}
+
+.detailCard:hover {
+    border-color: #dbeafe;
+    background: #ffffff;
+}
+
+.iconBox {
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    background: #ffffff;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #475569;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+}
+
+.detailInfo span {
+    display: block;
+    font-size: 10px;
+    font-weight: 700;
+    color: #94a3b8;
+    text-transform: uppercase;
+    margin-bottom: 2px;
+}
+
+.detailInfo p {
+    font-size: 14px;
+    font-weight: 600;
+    color: #334155;
+    margin: 0;
+    word-break: break-all;
+}
+
+.monoText {
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 13px !important;
+}
+
+/* Logout Button styling */
+.logoutBtn {
+    width: 100%;
+    padding: 16px;
+    background: #fff1f2;
+    color: #e11d48;
+    border: 1px solid #ffe4e6;
+    border-radius: 18px;
+    font-weight: 700;
+    font-size: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.logoutBtn:hover:not(:disabled) {
+    background: #ef4444;
+    color: white;
+    box-shadow: 0 10px 15px -3px rgba(239, 68, 68, 0.3);
+}
+
+.logoutBtn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Loader & Error States */
+.loaderContainer, .errorContainer {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #64748b;
+    background: #f8fafc;
+}
+
+.spinner {
+    animation: spin 1s linear infinite;
+    color: #2563eb;
+    margin-bottom: 15px;
+}
+
+.retryBtn {
+    margin-top: 15px;
+    padding: 10px 20px;
+    background: #2563eb;
+    color: white;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+.container {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #f1f5f9;
+    padding: 40px 20px;
+}
+
+.profileCard {
+    background: #ffffff;
+    width: 100%;
+    max-width: 500px; /* Thoda wide kiya address ke liye */
+    border-radius: 30px;
+    padding: 40px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+    position: relative;
+}
+
+.backBtn {
+    position: absolute;
+    top: 25px;
+    left: 25px;
+    color: #94a3b8;
+    transition: 0.2s;
+}
+
+.backBtn:hover { color: #2563eb; transform: translateX(-3px); }
+
+.headerSection {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.avatarBox {
+    width: 80px;
+    height: 80px;
+    background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+    color: white;
+    font-size: 32px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 20px;
+    margin: 0 auto 15px;
+    box-shadow: 0 10px 20px rgba(37, 99, 235, 0.2);
+}
+
+.userName {
+    font-size: 24px;
+    font-weight: 800;
+    color: #1e293b;
+    margin: 0;
+}
+
+.roleBadge {
+    display: inline-block;
+    background: #eff6ff;
+    color: #2563eb;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-top: 8px;
+}
+
+/* ✅ Details Grid */
+.detailsGrid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin-bottom: 30px;
+}
+
+.detailCard {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 15px;
+    background: #f8fafc;
+    border-radius: 18px;
+    border: 1px solid #f1f5f9;
+}
+
+.iconBox {
+    width: 36px;
+    height: 36px;
+    background: white;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #64748b;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.detailInfo span {
+    display: block;
+    font-size: 10px;
+    font-weight: 700;
+    color: #94a3b8;
+    text-transform: uppercase;
+    margin-bottom: 2px;
+}
+
+.detailInfo p {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 600;
+    color: #334155;
+    word-break: break-all;
+}
+
+.monoText {
+    font-family: monospace;
+    font-size: 12px !important;
+}
+
+.logoutBtn {
+    width: 100%;
+    padding: 16px;
+    background: #fff1f2;
+    color: #e11d48;
+    border: none;
+    border-radius: 18px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.logoutBtn:hover {
+    background: #e11d48;
+    color: white;
+}
+
+.spinner { animation: spin 1s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.loaderContainer {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}

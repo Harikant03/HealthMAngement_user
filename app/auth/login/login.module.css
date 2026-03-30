@@ -1,0 +1,178 @@
+.authWrapper {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+  padding: 20px;
+}
+
+.loginCard {
+  background: white;
+  padding: 40px;
+  border-radius: 20px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+  width: 100%;
+  max-width: 420px;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 24px;
+  font-weight: 700;
+  color: #1e293b;
+  margin-bottom: 15px;
+}
+
+.header h1 {
+  font-size: 24px;
+  color: #1e293b;
+  margin-bottom: 8px;
+}
+
+.header p {
+  color: #64748b;
+  font-size: 14px;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.inputGroup label {
+  display: block;
+  font-size: 14px;
+  font-weight: 500;
+  color: #334155;
+  margin-bottom: 8px;
+}
+
+.labelRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.forgot {
+  font-size: 12px;
+  color: #2563eb;
+  text-decoration: none;
+}
+
+/* ... baki upar ka same rahega ... */
+
+.inputField {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.icon {
+  position: absolute;
+  left: 14px; /* Thoda gap badhaya */
+  color: #64748b; /* Thoda dark icon */
+  z-index: 5; /* Icon text ke niche na dab jaye */
+  pointer-events: none; /* Icon pe click hone se input focus na ruke */
+}
+
+.inputField input {
+  width: 100%;
+  padding: 12px 42px; /* Left (icon) aur Right (eye) dono ke liye space */
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  font-size: 16px;
+  
+  /* --- YEH FIX HAI --- */
+  color: #1e293b !important; /* Text ab dark blue-black dikhega */
+  /* ------------------- */
+  
+  transition: all 0.2s;
+  display: block;
+}
+
+/* Jab input pe click karein tab text aur dark ho jaye */
+.inputField input:focus {
+  outline: none;
+  border-color: #2563eb;
+  background: #ffffff;
+  color: #000000; /* Type karte waqt pure black text */
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
+}
+
+/* Placeholder visibility improve karne ke liye */
+.inputField input::placeholder {
+  color: #94a3b8;
+  opacity: 1; 
+}
+
+.eyeBtn {
+  position: absolute;
+  right: 12px;
+  background: none;
+  border: none;
+  color: #64748b;
+  cursor: pointer;
+  z-index: 10; /* Sabse upar taaki click ho sake */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+}
+
+.eyeBtn:hover {
+  color: #2563eb;
+}
+
+/* ... baki niche ka same ... */
+
+.loginBtn {
+  margin-top: 10px;
+  padding: 12px;
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  transition: 0.3s;
+}
+
+.loginBtn:hover {
+  background: #1d4ed8;
+  transform: translateY(-1px);
+}
+
+.loginBtn:disabled {
+  background: #94a3b8;
+  cursor: not-allowed;
+}
+
+.footer {
+  text-align: center;
+  margin-top: 25px;
+  font-size: 14px;
+  color: #64748b;
+}
+
+.footer a {
+  color: #2563eb;
+  font-weight: 600;
+  text-decoration: none;
+}
