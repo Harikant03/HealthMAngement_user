@@ -45,12 +45,45 @@ axiosInstance.interceptors.request.use(
 );
 
 // Optional: Response Interceptor for 401/403 auto-logout
+// axiosInstance.ts
+axiosInstance.interceptors.request.use(
+  function (config: any) {
+    let token = cookie.get("token");
+
+    // Hydration fix
+    if (!token && typeof window !== "undefined") {
+      const match = document.cookie.match(new RegExp('(^| )token=([^;]+)'));
+      if (match) token = match[2];
+    }
+
+    // HAMESHA headers initialize karein
+    config.headers = config.headers || {};
+    config.headers["Accept"] = "application/json";
+
+    // Sirf tabhi token bhejien jab wo available ho
+    if (token) {
+      config.headers["Authorization"] = `Bearer ${token}`;
+      config.headers["x-access-token"] = token;
+    }
+
+    return config;
+  },
+  function (error) {
+    return Promise.reject(error);
+  }
+);
+
 axiosInstance.interceptors.response.use(
   (response) => response,
   (error) => {
+    // Check if the request was for an auth route (Register/Login)
+    const isAuthRoute = error.config?.url?.includes('/auth/');
+
     if (error.response && (error.response.status === 401 || error.response.status === 403)) {
-      console.error("Session expired or Unauthorized access!");
-      // Yahan aap logout logic trigger kar sakte hain agar zaroorat ho
+      // Don't show "Session Expired" for Registration/Login failures
+      if (!isAuthRoute) {
+        console.error("Access Denied: Session expired or unauthorized.");
+      }
     }
     return Promise.reject(error);
   }

@@ -8,24 +8,40 @@ import { useRouter } from 'next/navigation';
 import { useQuery } from '@tanstack/react-query';
 import axiosInstance from '@/api/axios/axios';
 import { useGetProfile } from '@/customHooks/query/user.hooks';
+import { useCookies } from 'react-cookie'; // ✅ Cookies import kiya
 import styles from './dashboard.module.css';
 
 const UserDashboard = () => {
   const router = useRouter();
+  const [cookies] = useCookies(['user_id']);
+  const userId = cookies.user_id;
+
   const { data: profileData } = useGetProfile();
   const user = profileData?.data;
 
-  // ✅ Fetching history for stats and recent activity
+  // ✅ Updated Fetching: Backend ko userId pass kar rahe hain
   const { data: historyRes, isLoading: historyLoading } = useQuery({
-    queryKey: ['recentAppointments'],
+    queryKey: ['recentAppointments', userId],
     queryFn: async () => {
-      const res = await axiosInstance.get('/user/history');
+      if (!userId) return null;
+      const res = await axiosInstance.get(`/user/history?userId=${userId}`);
       return res.data;
-    }
+    },
+    enabled: !!userId
   });
 
-  const recentAppointments = historyRes?.data?.slice(0, 3) || [];
-  const completedCount = historyRes?.data?.filter((a: any) => a.status?.toLowerCase() === 'completed').length || 0;
+  const allAppointments = historyRes?.data || [];
+
+  // ✅ 1. Total Bookings: User ke through book ki gayi saari appointments
+  const totalBookings = historyRes?.totalAppointments || 0;
+
+  // ✅ 2. Completed/Confirmed: Jinka status 'confirmed' ya 'completed' hai
+  const completedOrConfirmedCount = allAppointments.filter((a: any) => 
+    a.status?.toLowerCase() === 'completed' || a.status?.toLowerCase() === 'confirmed'
+  ).length;
+
+  // ✅ 3. Recent Activity: Latest 3 appointments (Sorted by date from backend)
+  const recentAppointments = allAppointments.slice(0, 3);
 
   return (
     <div className={styles.dashboardWrapper}>
@@ -48,7 +64,8 @@ const UserDashboard = () => {
           </div>
           <div className={styles.statInfo}>
             <span>Total Bookings</span>
-            <h3>{historyRes?.totalAppointments || 0}</h3>
+            {/* ✅ Saari appointments ka count */}
+            <h3>{totalBookings}</h3>
           </div>
         </div>
 
@@ -57,8 +74,9 @@ const UserDashboard = () => {
             <CheckCircle size={24} />
           </div>
           <div className={styles.statInfo}>
-            <span>Completed</span>
-            <h3>{completedCount}</h3>
+            <span>Confirmed/Done</span>
+            {/* ✅ Confirmed aur Completed ka total count */}
+            <h3>{completedOrConfirmedCount}</h3>
           </div>
         </div>
 
@@ -75,12 +93,12 @@ const UserDashboard = () => {
 
       {/* --- Main Content Layout --- */}
       <div className={styles.mainGrid}>
-        {/* Left Column: Appointments */}
+        {/* Left Column: Recent Activity */}
         <div className={styles.leftCol}>
           <div className={styles.sectionHeader}>
-            <h2>Recent Appointments</h2>
+            <h2>Recent Activity</h2>
             <button className={styles.viewAll} onClick={() => router.push('/appointments/list')}>
-              View All
+              View History
             </button>
           </div>
           
@@ -99,9 +117,13 @@ const UserDashboard = () => {
                     </div>
                     <div className={styles.textData}>
                       <h4>Dr. {appt.doctorId?.name || 'Doctor'}</h4>
-                      <p>{appt.doctorId?.departmentId?.name || 'Specialist'} • {new Date(appt.date).toLocaleDateString('en-GB')}</p>
+                      <p>
+                        {appt.doctorId?.departmentId?.name || 'Specialist'} • 
+                        {new Date(appt.date).toLocaleDateString('en-GB')}
+                      </p>
                     </div>
                   </div>
+                  {/* ✅ Status badge cancelled/pending/confirmed ke hisab se style change karega */}
                   <span className={`${styles.statusBadge} ${styles[appt.status?.toLowerCase() || 'pending']}`}>
                     {appt.status}
                   </span>
@@ -109,7 +131,7 @@ const UserDashboard = () => {
               ))
             ) : (
               <div className={styles.noDataBox}>
-                 <p>Bhai, abhi tak koi appointment nahi hai.</p>
+                 <p>Bhai, abhi tak koi activity nahi hai.</p>
               </div>
             )}
           </div>

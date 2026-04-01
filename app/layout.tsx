@@ -25,11 +25,13 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
+      {/* ✅ suppressHydrationWarning={true} add kiya hai taaki 
+          browser extensions (Grammarly etc.) ki wajah se error na aaye */}
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        suppressHydrationWarning={true} 
       >
         <QueryProvider>{children}</QueryProvider>
-        
       </body>
     </html>
   );

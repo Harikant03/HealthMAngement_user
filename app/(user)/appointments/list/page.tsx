@@ -2,18 +2,23 @@
 import React from 'react';
 import { useQuery } from '@tanstack/react-query';
 import axiosInstance from '@/api/axios/axios';
-import { Calendar, Clock, User, Stethoscope, IndianRupee, FileText, Loader2 } from 'lucide-react';
+import { useCookies } from 'react-cookie';
+import { Calendar, Clock, Stethoscope, IndianRupee, FileText, Loader2 } from 'lucide-react';
 import styles from './History.module.css';
 
 const AppointmentHistory = () => {
-    // 1. Data Fetching (Aapke backend API /user/history ke liye)
+    const [cookies] = useCookies(['user_id']);
+    const userId = cookies.user_id;
+
     const { data, isLoading, isError } = useQuery({
-        queryKey: ['appointmentHistory'],
+        queryKey: ['appointmentHistory', userId],
         queryFn: async () => {
-            // Note: userId backend middleware se mil rahi hogi ya query param se bhejni hogi
-            const res = await axiosInstance.get('/user/history'); 
+            if (!userId) return null;
+            // Backend call with userId to get ALL statuses
+            const res = await axiosInstance.get(`/user/history?userId=${userId}`); 
             return res.data;
-        }
+        },
+        enabled: !!userId,
     });
 
     if (isLoading) return (
@@ -23,7 +28,11 @@ const AppointmentHistory = () => {
         </div>
     );
 
-    if (isError) return <div className={styles.error}>Error fetching history. Try again!</div>;
+    if (isError || !userId) return (
+        <div className={styles.error}>
+            {!userId ? "Session expired. Please login." : "Data fetch karne mein error hai."}
+        </div>
+    );
 
     const appointments = data?.data || [];
 
@@ -32,7 +41,7 @@ const AppointmentHistory = () => {
             <div className={styles.header}>
                 <div>
                     <h1>My Appointment History</h1>
-                    <p>Total Appointments: {data?.totalAppointments || 0}</p>
+                    <p>Total: {data?.totalAppointments || 0}</p>
                 </div>
                 <Calendar className={styles.headerIcon} size={32} />
             </div>
@@ -54,11 +63,13 @@ const AppointmentHistory = () => {
                                 <td>
                                     <div className={styles.doctorInfo}>
                                         <div className={styles.docAvatar}>
-                                            {appt.doctorId?.name?.charAt(0).toUpperCase()}
+                                            {appt.doctorId?.name?.charAt(0).toUpperCase() || 'D'}
                                         </div>
                                         <div>
-                                            <p className={styles.docName}>Dr. {appt.doctorId?.name}</p>
-                                            <span className={styles.dept}>{appt.doctorId?.departmentId?.name || 'General'}</span>
+                                            <p className={styles.docName}>Dr. {appt.doctorId?.name || 'Unknown'}</p>
+                                            <span className={styles.dept}>
+                                                {appt.doctorId?.departmentId?.name || 'General'}
+                                            </span>
                                         </div>
                                     </div>
                                 </td>
@@ -70,12 +81,13 @@ const AppointmentHistory = () => {
                                 </td>
                                 <td>
                                     <p className={styles.fees}>
-                                        <IndianRupee size={14} /> {appt.doctorId?.fees || appt.amount}
+                                        <IndianRupee size={14} /> {appt.doctorId?.fees || appt.amount || 0}
                                     </p>
                                 </td>
                                 <td>
-                                    <span className={`${styles.statusBadge} ${styles[appt.status.toLowerCase()]}`}>
-                                        {appt.status}
+                                    {/* ✅ Ye line sabse important hai: ye status ke hisab se CSS class uthayegi */}
+                                    <span className={`${styles.statusBadge} ${styles[appt.status?.toLowerCase()] || styles.pending}`}>
+                                        {appt.status || 'Pending'}
                                     </span>
                                 </td>
                                 <td>
@@ -86,7 +98,7 @@ const AppointmentHistory = () => {
                             </tr>
                         )) : (
                             <tr>
-                                <td colSpan={5} className={styles.noData}>Bhai, abhi tak koi appointment nahi mili.</td>
+                                <td colSpan={5} className={styles.noData}>Bhai, koi record nahi mila.</td>
                             </tr>
                         )}
                     </tbody>

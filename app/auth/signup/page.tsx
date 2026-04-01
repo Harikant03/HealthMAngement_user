@@ -41,26 +41,32 @@ export default function RegisterForm() {
             return;
         }
 
-        // ✅ Mutate with SweetAlert Callbacks
-        mutate(formData, {
-            onSuccess: () => {
-                setAlert({
-                    isOpen: true,
-                    type: 'success',
-                    title: 'Registration Success!',
-                    message: 'Aapka account ban gaya hai. Ab aap login kar sakte hain.'
-                });
-                setTimeout(() => router.push('/auth/login'), 2500);
-            },
-            onError: (err: any) => {
-                setAlert({
-                    isOpen: true,
-                    type: 'error',
-                    title: 'Registration Failed',
-                    message: err?.response?.data?.message || 'Kuch galat hua, dobara koshish karein.'
-                });
-            }
+       // ✅ Mutate block inside RegisterForm.tsx handle submit
+mutate(formData, {
+    onSuccess: (response: any) => {
+        setAlert({
+            isOpen: true,
+            type: 'success',
+            title: 'Registration Successful!',
+            message: 'An OTP has been sent to your email. Please verify it to complete your registration.'
         });
+
+        // ❌ Isko replace karein: router.push('/auth/login')
+        // ✅ Isse replace karein:
+        // setTimeout(() => {
+        //     // Aapka route name jo endpoints mein hai: "/auth/verify_otp"
+        //     router.push(`/auth/verify_otp?email=${formData.email}`);
+        // }, 2500);
+    },
+    onError: (err: any) => {
+        setAlert({
+            isOpen: true,
+            type: 'error',
+            title: 'Registration Failed',
+            message: err?.response?.data?.message || 'Something went wrong. Please try again.'
+        });
+    }
+});
     };
 
     return (
